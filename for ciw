@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Naciwa</title>
+    <!-- Mengambil Vintage Font dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Layar Awal (Amplop Virtual) -->
+    <div id="welcome-screen">
+        <p class="welcome-text">Ada seutas pesan dan nada untukmu...</p>
+        <button id="open-btn">Buka Surat</button>
+    </div>
+
+    <!-- Isi Surat (Tersembunyi sampai tombol diklik) -->
+    <div id="content" class="hidden">
+        <div class="vintage-border">
+            <!-- Hiasan PNG Icon (Bunga Vintage) -->
+            <img src="https://cdn-icons-png.flaticon.com/512/3253/3253273.png" alt="Vintage Rose" class="icon-top">
+
+            <h1>Teruntuk Naciwa,</h1>
+            
+            <p class="poetic-text">
+                Di antara riuh dan bisingnya dunia yang terus berputar,<br>
+                hadirmu adalah jeda paling tenang yang selalu kucari.<br><br>
+                
+                Terima kasih, Naciwa.<br>
+                Karena telah mengizinkanku singgah dan merawat detik demi detik di sisimu. Membiarkanku berjalan menemani langkahmu, dan merajut sisa waktu berdua. Bahagia ini terlalu luas jika hanya kusimpan di dalam dada, dan rasa syukur ini takkan pernah habis untuk kueja.<br><br>
+                
+                Kehadiranmu adalah bait puisi terindah,<br>
+                yang tak sengaja kutemukan, dan sengaja kuabadikan.
+            </p>
+
+            <!-- Hiasan PNG Icon (Amplop/Stempel Vintage) -->
+            <img src="https://cdn-icons-png.flaticon.com/512/6073/6073385.png" alt="Vintage Letter" class="icon-bottom">
+        </div>
+
+        <!-- Audio Backsound -->
+        <audio id="backsound" loop>
+            <!-- Ganti "nadin-ah.mp3" dengan nama file lagumu nanti -->
+            <source src="nadin-ah.mp3" type="audio/mpeg">
+            Browser kamu tidak mendukung pemutar audio.
+        </audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+/* Pengaturan Dasar dan Background Vintage */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f4ecd8;
+    background-image: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+    color: #4a3b32;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Layar Sambutan */
+#welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1.5s ease-out;
+}
+
+.welcome-text {
+    font-style: italic;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    color: #614631;
+}
+
+#open-btn {
+    background-color: #8b7355;
+    color: #f4ecd8;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s;
+}
+
+#open-btn:hover {
+    background-color: #5c4b37;
+}
+
+/* Kelas untuk menyembunyikan elemen */
+.hidden {
+    display: none !important;
+}
+
+/* Kotak Surat Utama */
+#content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    max-width: 650px;
+    animation: fadeIn 2.5s ease-in forwards;
+}
+
+/* Bingkai Klasik */
+.vintage-border {
+    border: 1px solid #8b7355;
+    padding: 40px 30px;
+    border-radius: 8px;
+    background: rgba(255, 248, 231, 0.6);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    position: relative;
+}
+
+/* Tipografi */
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 3.5rem;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    color: #614631;
+    font-weight: normal;
+}
+
+.poetic-text {
+    font-size: 1.15rem;
+    line-height: 2;
+    letter-spacing: 0.5px;
+    color: #3b2e26;
+}
+
+/* Ikon PNG */
+.icon-top {
+    width: 60px;
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.icon-bottom {
+    width: 45px;
+    margin-top: 30px;
+    opacity: 0.7;
+}
+
+/* Animasi Muncul Lembut */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+document.getElementById('open-btn').addEventListener('click', function() {
+    let welcomeScreen = document.getElementById('welcome-screen');
+    let contentScreen = document.getElementById('content');
+    let backsound = document.getElementById('backsound');
+
+    // Animasi menghilang untuk layar awal
+    welcomeScreen.style.opacity = '0';
+    
+    setTimeout(() => {
+        // Sembunyikan layar awal sepenuhnya
+        welcomeScreen.classList.add('hidden');
+        
+        // Tampilkan surat
+        contentScreen.classList.remove('hidden');
+        
+        // Putar lagu "Ah - Nadin Amizah"
+        // Pastikan file nadin-ah.mp3 berada di dalam folder yang sama
+        backsound.volume = 0.6; // Mengatur volume agar tidak terlalu keras (60%)
+        backsound.play();
+    }, 1500); // Jeda 1.5 detik
+});
